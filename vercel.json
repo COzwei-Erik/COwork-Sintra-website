@@ -1,0 +1,129 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "index.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "test-resend.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "debug-test.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "public/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "api/**/*.js",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/test-simple",
+      "dest": "/api/test-simple.js",
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type"
+      }
+    },
+    {
+      "src": "/api/contact",
+      "dest": "/api/contact.js",
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type"
+      }
+    },
+    {
+      "src": "/api/booking",
+      "dest": "/api/booking.js",
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type"
+      }
+    },
+    {
+      "src": "/api/test-resend",
+      "dest": "/api/test-resend.js",
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type"
+      }
+    },
+                {
+              "src": "/api/test-gmail",
+              "dest": "/api/test-gmail.js",
+              "headers": {
+                "Access-Control-Allow-Origin": "*",
+                "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+                "Access-Control-Allow-Headers": "Content-Type"
+              }
+            },
+    
+    {
+      "src": "/logo.png",
+      "dest": "/public/logo.png"
+    },
+    {
+      "src": "/favicon.ico",
+      "dest": "/public/favicon.ico"
+    },
+    {
+      "src": "/favicon.svg",
+      "dest": "/public/favicon.svg"
+    },
+    {
+      "src": "/logo-white.png",
+      "dest": "/public/logo-white.png"
+    },
+    {
+      "src": "/hero-compressed-new.jpg",
+      "dest": "/public/hero-compressed-new.jpg"
+    },
+    {
+      "src": "/why-choose-compressed.jpg",
+      "dest": "/public/why-choose-compressed.jpg"
+    },
+    {
+      "src": "/why-choose-hq.jpg",
+      "dest": "/public/why-choose-hq.jpg"
+    },
+    {
+      "src": "/why-choose-max.jpg",
+      "dest": "/public/why-choose-max.jpg"
+    },
+    {
+      "src": "/building-exterior.jpg",
+      "dest": "/public/building-exterior.jpg"
+    },
+    {
+      "src": "/gallery-1-compressed.jpg",
+      "dest": "/public/gallery-1-compressed.jpg"
+    },
+    {
+      "src": "/gallery-2-compressed.jpg",
+      "dest": "/public/gallery-2-compressed.jpg"
+    },
+    {
+      "src": "/gallery-3-compressed.jpg",
+      "dest": "/public/gallery-3-compressed.jpg"
+    },
+    {
+      "src": "/gallery-4-compressed.jpg",
+      "dest": "/public/gallery-4-compressed.jpg"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ]
+}

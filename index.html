@@ -1,0 +1,3460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COwork Sintra - Coworking Space</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/logo.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/logo.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/logo.png">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <meta name="theme-color" content="#81B29A">
+    <meta property="og:image" content="/logo.png">
+    <meta name="twitter:image" content="/logo.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            overflow-x: hidden;
+            width: 100%;
+        }
+        
+        body { 
+            font-family: 'Ebrima', Arial, sans-serif; 
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100vw;
+        }
+        
+        .smooth-scroll { 
+            scroll-behavior: smooth; 
+        }
+        
+        /* Custom colors */
+        .bg-primary { background-color: #3D405B; }
+        .bg-secondary { background-color: #81B29A; }
+        .text-primary { color: #3D405B; }
+        .text-secondary { color: #81B29A; }
+        .border-primary { border-color: #3D405B; }
+        .border-secondary { border-color: #81B29A; }
+        
+        /* Layout utilities */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        
+        .flex {
+            display: flex;
+        }
+        
+        .justify-between {
+            justify-content: space-between;
+        }
+        
+        .items-center {
+            align-items: center;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+        
+        .logo {
+            height: 48px;
+            width: auto;
+            max-width: 200px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+        
+        .nav-links a {
+            color: #374151;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #81B29A;
+        }
+        
+        .btn {
+            background-color: #81B29A;
+            color: white;
+            padding: 8px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #3D405B;
+        }
+        
+        /* Mobile Spaces Tab */
+        .mobile-spaces-tab {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            color: #3D405B;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            z-index: 1000;
+            display: none;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .mobile-spaces-tab:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            background: #f8f9fa;
+        }
+        
+        .hamburger-icon {
+            width: 20px;
+            height: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .hamburger-icon span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background-color: #3D405B;
+            border-radius: 1px;
+            transition: all 0.3s ease;
+        }
+        
+        .mobile-spaces-tab:hover .hamburger-icon span {
+            background-color: #81B29A;
+        }
+        
+        /* Mobile Spaces Menu */
+        .mobile-spaces-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            max-width: 350px;
+            height: 100vh;
+            background: white;
+            z-index: 2000;
+            transition: right 0.3s ease;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+            overflow-y: auto;
+        }
+        
+        .mobile-spaces-menu.active {
+            right: 0;
+        }
+        
+        .spaces-menu-header {
+            background: linear-gradient(135deg, #81B29A 0%, #3D405B 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .spaces-menu-header h3 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .close-spaces-menu {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background-color 0.2s;
+        }
+        
+        .close-spaces-menu:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .spaces-menu-content {
+            padding: 20px;
+        }
+        
+        .nav-item {
+            display: block;
+            padding: 16px 20px;
+            margin-bottom: 8px;
+            text-decoration: none;
+            color: #3D405B;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            border: 1px solid transparent;
+        }
+        
+        .nav-item:hover {
+            background: #f8f9fa;
+            border-color: #81B29A;
+            color: #81B29A;
+            transform: translateX(5px);
+        }
+        
+        .book-now-item {
+            background: linear-gradient(135deg, #81B29A 0%, #3D405B 100%);
+            color: white !important;
+            font-weight: 600;
+            text-align: center;
+            margin-top: 16px;
+            border: none !important;
+        }
+        
+        .book-now-item:hover {
+            background: linear-gradient(135deg, #3D405B 0%, #81B29A 100%);
+            color: white !important;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(129, 178, 154, 0.3);
+        }
+        
+        /* Show mobile spaces tab on mobile devices */
+        @media (max-width: 768px) {
+            .mobile-spaces-tab {
+                display: flex;
+                align-items: center;
+            }
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+            padding: 96px 0 64px;
+        }
+        
+        .hero-content {
+            display: grid;
+            grid-template-columns: 45% 55%;
+            gap: 32px;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+        
+        .hero-text {
+            text-align: left;
+            padding-left: 0;
+            margin-left: 0;
+        }
+        
+        .hero-header {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+        
+        .hero-header h1 {
+            margin-bottom: 0;
+            font-size: 36px;
+            line-height: 1.2;
+        }
+        
+        .hero-header p {
+            margin: 0;
+            font-size: 16px;
+            line-height: 1.6;
+            max-width: 600px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: flex-start;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+        
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .workspace-image {
+            position: relative;
+        }
+
+        .hero-img {
+            max-width: 120%;
+            max-height: 400px;
+            width: auto;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            margin-left: -10%;
+        }
+        
+        .image-placeholder {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-badge {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 10px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e5e7eb;
+        }
+        
+        .badge-icon {
+            font-size: 16px;
+            width: 28px;
+            height: 28px;
+            background: #81B29A;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .badge-title {
+            font-weight: 600;
+            color: #1f2937;
+            font-size: 13px;
+        }
+        
+        .badge-subtitle {
+            color: #6b7280;
+            font-size: 11px;
+        }
+        
+        .hero h1 {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .hero h1 span {
+            display: block;
+            color: #81B29A;
+        }
+        
+        .hero p {
+            font-size: 16px;
+            color: #6b7280;
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+        
+
+        
+        .btn-large {
+            background-color: #81B29A;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background-color 0.3s;
+            flex-shrink: 0;
+            margin-top: auto;
+        }
+        
+        .btn-large:hover {
+            background-color: #3D405B;
+        }
+        
+        .btn-large.disabled {
+            background-color: #9ca3af !important;
+            color: white !important;
+            cursor: not-allowed !important;
+            pointer-events: none !important;
+            opacity: 0.7 !important;
+        }
+        
+        .btn-large.disabled:hover {
+            background-color: #9ca3af !important;
+        }
+        
+        .btn-text {
+            color: #111827;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        
+        .btn-text:hover {
+            color: #81B29A;
+        }
+        
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-top: 20px;
+            max-width: 55%;
+            margin-left: auto;
+            margin-right: 0;
+        }
+        
+        .stat {
+            text-align: center;
+            padding: 8px;
+            border: 1px solid #81B29A;
+            border-radius: 8px;
+            background-color: rgba(129, 178, 154, 0.05);
+        }
+        
+        .stat-number {
+            font-size: 14px;
+            font-weight: bold;
+            color: #81B29A;
+        }
+        
+        .stat-label {
+            font-size: 8px;
+            color: #6b7280;
+            line-height: 1.2;
+        }
+        
+        /* Sections */
+        .section {
+            padding: 64px 0;
+        }
+        
+        .section#about {
+            padding: 45px 0 64px 0;
+        }
+        
+        .section#about h2 {
+            font-size: 24px;
+        }
+        
+        .section#about .section-description {
+            font-size: 15px;
+        }
+        
+        .section#about .about-text h3 {
+            font-size: 26px;
+        }
+        
+        .section#about .about-description {
+            font-size: 14px;
+        }
+        
+        .section#about .feature-item span {
+            font-size: 13px;
+        }
+        
+        .section-white {
+            background-color: white;
+        }
+        
+        .section-gray {
+            background-color: #f9fafb;
+        }
+        
+        .section h2 {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 16px;
+        }
+        
+        .section p {
+            font-size: 16px;
+            color: #6b7280;
+            margin-bottom: 48px;
+        }
+        
+        /* About Section */
+        .section-header {
+            margin-bottom: 64px;
+        }
+        
+        .section-description {
+            font-size: 18px;
+            color: #6b7280;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            margin-top: 40px;
+        }
+        
+        .about-text h3 {
+            font-size: 32px;
+            color: #3D405B;
+            margin-bottom: 24px;
+            font-weight: 600;
+        }
+        
+        .about-description {
+            font-size: 16px;
+            color: #6b7280;
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+        
+        .features-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        
+        .check-icon {
+            background-color: #81B29A;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        .feature-item span {
+            font-size: 16px;
+            color: #4b5563;
+            line-height: 1.5;
+        }
+        
+        .about-image {
+            position: relative;
+        }
+        
+        .workspace-photo {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        
+        /* Spaces Grid - 2x3 layout */
+        .section#spaces .features-grid {
+            grid-template-columns: repeat(3, 1fr);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e5e7eb;
+            transition: box-shadow 0.3s;
+        }
+        
+        .feature-card:hover {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+        
+        .feature-icon svg {
+            width: 24px;
+            height: 24px;
+            color: white;
+        }
+        
+        .feature-card h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        
+        .feature-card p {
+            font-size: 13px;
+            color: #6b7280;
+            margin: 0;
+        }
+        
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            align-items: stretch;
+        }
+        
+        .pricing-card {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e5e7eb;
+            position: relative;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            min-height: 500px;
+        }
+        
+        .pricing-card h3 {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: #3D405B;
+            flex-shrink: 0;
+        }
+        
+        .price {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 16px;
+            color: #3D405B;
+            flex-shrink: 0;
+        }
+        
+        .price span {
+            font-size: 14px;
+            color: #6b7280;
+            font-weight: normal;
+        }
+        
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 16px;
+            text-align: left;
+            flex-grow: 1;
+        }
+        
+        .pricing-features li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 8px;
+            color: #374151;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+        
+        .pricing-features svg {
+            width: 16px;
+            height: 16px;
+            color: #10b981;
+            margin-right: 8px;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+        
+        .payment-label {
+            background: #F3F4F6;
+            color: #6B7280;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+        
+        .price-on-request {
+            font-size: 24px !important;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay span {
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            position: relative;
+            margin: auto;
+            padding: 20px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content img {
+            max-width: 100%;
+            max-height: 70vh;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-content p {
+            color: white;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close:hover {
+            color: #81B29A;
+        }
+
+        /* Booking Confirmation Modal Styles */
+        #bookingConfirmModal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+        }
+        
+        .booking-confirm-content {
+            text-align: center;
+            padding: 40px 30px;
+            max-width: 500px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .booking-confirm-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            animation: bounce 0.6s ease-in-out;
+        }
+
+        .booking-confirm-content h2 {
+            color: #1f2937;
+            margin-bottom: 15px;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .booking-confirm-content p {
+            color: #6b7280;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .booking-confirm-content ul {
+            text-align: left;
+            margin: 20px 0;
+            padding-left: 20px;
+        }
+
+        .booking-confirm-content li {
+            color: #6b7280;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .confirm-close-btn {
+            background: linear-gradient(135deg, #81B29A, #3D405B);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .confirm-close-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(129, 178, 154, 0.3);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* Contact */
+        .contact-grid, .booking-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .booking-info {
+            padding: 32px;
+            background-color: #f9fafb;
+            border-radius: 12px;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 16px;
+            flex-shrink: 0;
+        }
+
+        .contact-info-item h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0 0 4px 0;
+            color: #3D405B;
+        }
+
+        .contact-info-item p {
+            font-size: 14px;
+            color: #6b7280;
+            margin: 0;
+        }
+
+        .booking-form {
+            padding: 32px;
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+        }
+
+        .book-btn {
+            width: 100%;
+            background-color: #3D405B;
+            color: white;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .book-btn:hover {
+            background-color: #2d3748;
+        }
+        
+        .form-group {
+            margin-bottom: 24px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #374151;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #81B29A;
+            box-shadow: 0 0 0 2px rgba(129, 178, 154, 0.2);
+        }
+        
+        .contact-info {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+        
+        .contact-info svg {
+            width: 24px;
+            height: 24px;
+            color: #81B29A;
+            margin-right: 12px;
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+        
+        .contact-info h4 {
+            font-weight: 500;
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+        
+        .contact-info p {
+            color: #6b7280;
+            margin: 0;
+            font-size: 13px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #111827;
+            color: white;
+            padding: 48px 0;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 32px;
+            align-items: center;
+        }
+        
+        .footer-logo {
+            display: flex;
+            justify-content: flex-start;
+        }
+        
+        .footer-nav {
+            display: flex;
+            justify-content: center;
+        }
+        
+        .footer-nav nav {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .footer-nav a {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 12px;
+            transition: color 0.3s;
+        }
+        
+        .footer-nav a:hover {
+            color: white;
+        }
+        
+        .footer-social {
+            display: flex;
+            justify-content: flex-end;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .social-icon {
+            width: 44px;
+            height: 44px;
+            background-color: rgba(129, 178, 154, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .social-icon:hover {
+            background-color: #81B29A;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(129, 178, 154, 0.4);
+        }
+        
+        .social-icon:hover svg path {
+            fill: #ffffff;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            margin-top: 48px;
+            padding-top: 32px;
+            text-align: center;
+        }
+        
+        .footer-bottom p {
+            color: #9ca3af;
+            font-size: 12px;
+            margin: 0;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-header {
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+            
+            .hero-header h1 {
+                font-size: 28px;
+                line-height: 1.2;
+            }
+            
+            .hero-header p {
+                font-size: 15px;
+                line-height: 1.5;
+                max-width: none;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 16px;
+                margin-top: 20px;
+            }
+            
+            .header-right {
+                flex-direction: column;
+                gap: 16px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 32px;
+                text-align: center;
+            }
+            
+            .hero-text {
+                text-align: center;
+                padding-left: 0;
+                margin-left: 0;
+            }
+            
+            .stats {
+                max-width: 100%;
+                margin-left: auto;
+                margin-right: auto;
+                grid-template-columns: repeat(5, 1fr);
+                gap: 4px;
+            }
+            
+            .stat-number {
+                font-size: 12px;
+            }
+            
+            .stat-label {
+                font-size: 7px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .feature-badge {
+                position: static;
+                margin-top: 20px;
+                max-width: 200px;
+            }
+            
+            .contact-grid, .booking-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-booking-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 24px;
+                margin: 0 20px;
+                background: #f8f9fa;
+                border-radius: 16px;
+            }
+            
+            .contact-info-panel {
+                padding: 24px;
+                text-align: center;
+                order: 1;
+                background: white;
+                border-radius: 12px;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+                margin-bottom: 0;
+            }
+            
+            .booking-form-panel {
+                padding: 24px;
+                order: 2;
+                background: white;
+                border-radius: 12px;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+                margin-top: 0;
+            }
+            
+            .contact-info-item {
+                margin-bottom: 24px;
+                padding: 16px;
+                background: #f8f9fa;
+                border-radius: 8px;
+            }
+            
+            .contact-info-item:last-child {
+                margin-bottom: 0;
+            }
+            
+            .contact-info-panel {
+                padding-right: 0;
+            }
+            
+            .booking-form-panel {
+                padding: 24px;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            
+            .footer-nav nav {
+                gap: 8px;
+                font-size: 11px;
+                flex-wrap: wrap;
+                justify-content: center;
+                max-width: 100%;
+            }
+            
+            .footer-nav a {
+                padding: 4px 8px;
+                white-space: nowrap;
+            }
+            
+            .footer-social {
+                justify-content: center;
+            }
+            
+
+            
+            .pricing-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+            
+            .section#spaces .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+                max-width: none;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+            
+            .about-text h3 {
+                font-size: 24px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .footer-nav nav {
+                gap: 6px;
+                font-size: 10px;
+            }
+            
+            .footer-nav a {
+                padding: 3px 6px;
+            }
+            
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-booking-grid {
+                padding: 20px;
+                margin: 0 12px;
+                gap: 32px;
+            }
+            
+            .contact-info-panel {
+                padding: 20px;
+                order: 1;
+            }
+            
+            .booking-form-panel {
+                padding: 20px;
+                order: 2;
+            }
+            
+            .contact-info-item {
+                padding: 12px;
+                margin-bottom: 20px;
+            }
+            
+            .contact-info-item h4 {
+                font-size: 15px;
+                margin-bottom: 6px;
+            }
+            
+            .contact-info-item p {
+                font-size: 13px;
+            }
+            
+            .booking-form-panel {
+                padding: 16px;
+            }
+            
+            .contact-info-item {
+                margin-bottom: 20px;
+            }
+            
+            .contact-info-item h4 {
+                font-size: 16px;
+            }
+            
+            .contact-info-item p {
+                font-size: 14px;
+            }
+            
+            .contact-form .form-group {
+                margin-bottom: 16px;
+            }
+            
+            .contact-form label {
+                font-size: 14px;
+            }
+            
+            .contact-form input,
+            .contact-form select,
+            .contact-form textarea {
+                padding: 10px 12px;
+                font-size: 14px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            
+            .section#spaces .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .feature-card {
+                padding: 16px;
+            }
+            
+            .feature-card h3 {
+                font-size: 15px;
+            }
+            
+            .feature-card p {
+                font-size: 12px;
+            }
+            
+            .feature-icon {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .feature-icon svg {
+                width: 20px;
+                height: 20px;
+            }
+        }
+
+        /* Gallery Responsive */
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+        }
+
+        /* Location */
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .location-content {
+            padding-right: 20px;
+        }
+
+        .location-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .location-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 16px;
+            flex-shrink: 0;
+        }
+
+        .location-item h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0 0 4px 0;
+            color: #3D405B;
+        }
+
+        .location-item p {
+            font-size: 14px;
+            color: #6b7280;
+            margin: 0;
+        }
+
+        .location-map {
+            position: relative;
+        }
+
+        /* Location Responsive */
+        @media (max-width: 768px) {
+            .location-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            
+            .location-content {
+                padding-right: 0;
+            }
+            
+            /* Book Your Space mobile improvements */
+            .text-center h2 {
+                font-size: 28px !important;
+            }
+            
+            .booking-modal {
+                width: 95%;
+                max-width: none;
+                margin: 20px;
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+            
+            .modal-form {
+                gap: 16px;
+            }
+            
+            .form-group {
+                margin-bottom: 16px;
+            }
+            
+            .modal-buttons {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .modal-buttons button {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .booking-modal {
+                width: 98%;
+                margin: 10px;
+                padding: 20px;
+            }
+            
+            .cookies-banner {
+                padding: 16px 0;
+            }
+            
+            .cookies-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 16px;
+                padding: 0 16px;
+            }
+            
+            .cookies-text p {
+                max-width: none;
+                font-size: 13px;
+            }
+            
+            .cookies-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .accept-cookies-btn,
+            .decline-cookies-btn {
+                flex: 1;
+                max-width: 120px;
+            }
+            
+            .modal-header h2 {
+                font-size: 20px;
+            }
+            
+            .form-group label {
+                font-size: 14px;
+            }
+            
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                padding: 8px 10px;
+                font-size: 14px;
+            }
+        }
+
+        /* Booking Modal */
+        .booking-modal-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            display: none;
+        }
+
+        .booking-modal {
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 85vh;
+            padding: 0;
+            position: relative;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            padding: 32px 32px 0 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: none;
+        }
+
+        .modal-header h2 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #3D405B;
+            margin: 0;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #9ca3af;
+            cursor: pointer;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            color: #6b7280;
+        }
+
+        .modal-form {
+            padding: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 14px;
+            background: white;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #81B29A;
+            box-shadow: 0 0 0 3px rgba(129, 178, 154, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: #9ca3af;
+        }
+
+        .form-group select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 12px center;
+            background-repeat: no-repeat;
+            background-size: 16px;
+            padding-right: 40px;
+        }
+
+        .booking-summary {
+            background: #f9fafb;
+            border-radius: 6px;
+            padding: 12px;
+            margin: 16px 0;
+        }
+
+        .booking-summary h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+
+        .booking-summary p {
+            font-size: 14px;
+            color: #6b7280;
+            margin: 0;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .cancel-btn {
+            flex: 1;
+            padding: 10px 20px;
+            border: 1px solid #d1d5db;
+            background: white;
+            color: #374151;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .cancel-btn:hover {
+            background: #f9fafb;
+            border-color: #9ca3af;
+        }
+
+        .confirm-btn {
+            flex: 1;
+            padding: 10px 20px;
+            border: none;
+            background: #81B29A;
+            color: white;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .confirm-btn:hover {
+            background: #6da085;
+        }
+
+        @media (max-width: 480px) {
+            .booking-modal {
+                margin: 10px;
+                width: 95%;
+                max-height: 90vh;
+            }
+            
+            .modal-header {
+                padding: 16px 16px 0 16px;
+            }
+            
+            .modal-form {
+                padding: 16px;
+            }
+            
+            .form-group {
+                margin-bottom: 14px;
+            }
+            
+            .modal-buttons {
+                flex-direction: column;
+            }
+        }
+
+        /* Contact and Booking Form Grid */
+        .contact-booking-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 48px;
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Mobile responsive - override grid layout */
+        @media (max-width: 768px) {
+            .contact-booking-grid {
+                grid-template-columns: 1fr !important;
+                gap: 40px;
+                padding: 24px;
+                margin: 0 20px;
+                background: #f8f9fa;
+                border-radius: 16px;
+            }
+            
+            .contact-info-panel {
+                padding: 24px;
+                text-align: center;
+                order: 1;
+                background: white;
+                border-radius: 12px;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+                margin-bottom: 0;
+            }
+            
+            .booking-form-panel {
+                padding: 24px;
+                order: 2;
+                background: white;
+                border-radius: 12px;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+                margin-top: 0;
+            }
+            
+            .contact-info-item {
+                margin-bottom: 24px;
+                padding: 16px;
+                background: #f8f9fa;
+                border-radius: 8px;
+            }
+            
+            .contact-info-item:last-child {
+                margin-bottom: 0;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .contact-booking-grid {
+                padding: 20px;
+                margin: 0 12px;
+                gap: 32px;
+            }
+            
+            .contact-info-panel {
+                padding: 20px;
+                order: 1;
+            }
+            
+            .booking-form-panel {
+                padding: 20px;
+                order: 2;
+            }
+            
+            .contact-info-item {
+                padding: 12px;
+                margin-bottom: 20px;
+            }
+            
+            .contact-info-item h4 {
+                font-size: 15px;
+                margin-bottom: 6px;
+            }
+            
+            .contact-info-item p {
+                font-size: 13px;
+            }
+        }
+
+        .contact-info-panel {
+            padding-right: 20px;
+        }
+
+        .booking-form-panel {
+            background: white;
+            padding: 32px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .inline-booking-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .inline-booking-form .form-group {
+            margin-bottom: 0;
+        }
+
+        .inline-booking-form label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 6px;
+        }
+
+        .inline-booking-form input,
+        .inline-booking-form select,
+        .inline-booking-form textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 14px;
+            background: white;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .inline-booking-form input:focus,
+        .inline-booking-form select:focus,
+        .inline-booking-form textarea:focus {
+            outline: none;
+            border-color: #81B29A;
+            box-shadow: 0 0 0 3px rgba(129, 178, 154, 0.1);
+        }
+
+        .inline-booking-form textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .book-space-btn {
+            width: 100%;
+            background-color: #3D405B;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 8px;
+        }
+
+        .book-space-btn:hover {
+            background-color: #2d3748;
+        }
+        
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .contact-submit-btn {
+            background: linear-gradient(135deg, #81B29A 0%, #3D405B 100%);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 8px;
+        }
+        
+        .contact-submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(129, 178, 154, 0.3);
+        }
+        
+        .contact-submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        /* Cookies Banner */
+        .cookies-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(61, 64, 91, 0.95);
+            backdrop-filter: blur(10px);
+            color: white;
+            z-index: 10000;
+            padding: 20px 0;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+            animation: slideUp 0.5s ease-out;
+        }
+        
+        .cookies-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 0 24px;
+        }
+        
+        .cookies-text h4 {
+            margin: 0 0 8px 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .cookies-text p {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.5;
+            opacity: 0.9;
+            max-width: 500px;
+        }
+        
+        .cookies-buttons {
+            display: flex;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+        
+        .accept-cookies-btn {
+            background: #81B29A;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .accept-cookies-btn:hover {
+            background: #6b9a7f;
+            transform: translateY(-1px);
+        }
+        
+        .decline-cookies-btn {
+            background: transparent;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .decline-cookies-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+        
+        @keyframes slideUp {
+            from {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .cookies-banner.hidden {
+            animation: slideDown 0.5s ease-out forwards;
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+        }
+
+        /* Contact Info Display */
+        .contact-info-display {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .contact-grid {
+            flex: 1;
+        }
+
+        .opening-hours-panel {
+            flex: 1;
+        }
+
+        .hours-list {
+            list-style: none;
+        }
+
+        .hours-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .hours-item span {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+                 .highlight {
+             font-weight: bold;
+             color: #81B29A;
+         }
+
+         /* Company Imprint Modal */
+         .imprint-modal-container,
+         .privacy-modal-container {
+             position: fixed;
+             top: 0;
+             left: 0;
+             width: 100%;
+             height: 100%;
+             background-color: rgba(0, 0, 0, 0.5);
+             display: none;
+             justify-content: center;
+             align-items: center;
+             z-index: 1000;
+         }
+
+         .imprint-modal,
+         .privacy-modal {
+             background: white;
+             border-radius: 12px;
+             width: 90%;
+             max-width: 800px;
+             max-height: 85vh;
+             padding: 0;
+             position: relative;
+             box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+             overflow-y: auto;
+         }
+         
+         @media (max-width: 768px) {
+             .imprint-modal,
+             .privacy-modal {
+                 width: 95%;
+                 max-width: none;
+                 margin: 20px;
+                 max-height: 90vh;
+             }
+             
+             .imprint-header,
+             .privacy-header {
+                 padding: 16px 16px 0 16px;
+             }
+             
+             .imprint-content,
+             .privacy-content {
+                 padding: 16px;
+             }
+         }
+         
+         @media (max-width: 480px) {
+             .imprint-modal,
+             .privacy-modal {
+                 width: 98%;
+                 margin: 10px;
+                 max-height: 95vh;
+             }
+             
+             .imprint-header,
+             .privacy-header {
+                 padding: 12px 12px 0 12px;
+             }
+             
+             .imprint-header h2,
+             .privacy-header h2 {
+                 font-size: 20px;
+             }
+             
+             .imprint-content,
+             .privacy-content {
+                 padding: 12px;
+                 font-size: 13px;
+             }
+             
+             .imprint-content h3,
+             .privacy-content h3 {
+                 font-size: 16px;
+                 margin: 20px 0 10px 0;
+             }
+         }
+
+         .imprint-header,
+         .privacy-header {
+             padding: 32px 32px 0 32px;
+             display: flex;
+             justify-content: space-between;
+             align-items: center;
+             border-bottom: none;
+         }
+
+         .imprint-header h2,
+         .privacy-header h2 {
+             font-size: 24px;
+             font-weight: 600;
+             color: #3D405B;
+             margin: 0;
+         }
+
+         .imprint-content,
+         .privacy-content {
+             padding: 32px;
+             font-size: 14px;
+             line-height: 1.6;
+             color: #374151;
+             word-wrap: break-word;
+             overflow-wrap: break-word;
+         }
+
+         .imprint-content h3,
+         .privacy-content h3 {
+             font-size: 18px;
+             font-weight: 600;
+             color: #3D405B;
+             margin: 24px 0 12px 0;
+         }
+
+         .imprint-content h3:first-child,
+         .privacy-content h3:first-child {
+             margin-top: 0;
+         }
+
+         .imprint-content p,
+         .privacy-content p {
+             margin-bottom: 12px;
+         }
+
+         .imprint-content ul,
+         .privacy-content ul {
+             margin: 12px 0;
+             padding-left: 20px;
+         }
+
+         .imprint-content li,
+         .privacy-content li {
+             margin-bottom: 8px;
+         }
+         
+         .close-btn {
+             background: none;
+             border: none;
+             font-size: 24px;
+             color: #6b7280;
+             cursor: pointer;
+             padding: 8px;
+             border-radius: 4px;
+             transition: all 0.2s;
+         }
+         
+         .close-btn:hover {
+             background-color: #f3f4f6;
+             color: #374151;
+         }
+
+         @media (max-width: 768px) {
+             .imprint-modal,
+             .privacy-modal {
+                 margin: 10px;
+                 width: 95%;
+                 max-height: 90vh;
+             }
+             
+             .imprint-header,
+             .privacy-header {
+                 padding: 16px 16px 0 16px;
+             }
+             
+             .imprint-content,
+             .privacy-content {
+                 padding: 16px;
+                 font-size: 13px;
+             }
+         }
+     </style>
+</head>
+<body class="smooth-scroll">
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div>
+                    <img src="/logo.png" alt="COwork Sintra Logo" class="logo">
+                </div>
+                <div class="header-right">
+                    <nav class="nav-links">
+                        <a href="#hero">Home</a>
+                        <a href="#about">About</a>
+                        <a href="#spaces">Spaces</a>
+                        <a href="#pricing">Pricing</a>
+                        <a href="#gallery">Gallery</a>
+                        <a href="#location">Location</a>
+                        <a href="#contact">Contact</a>
+                    </nav>
+                    <div>
+                        <a href="#" class="btn" onclick="openBookingModal(); return false;">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Spaces Tab -->
+        <div class="mobile-spaces-tab" onclick="toggleMobileSpaces()">
+            <div class="hamburger-icon">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation Menu -->
+        <div class="mobile-spaces-menu" id="mobileSpacesMenu">
+            <div class="spaces-menu-header">
+                <h3>Menu</h3>
+                <button class="close-spaces-menu" onclick="toggleMobileSpaces()">×</button>
+            </div>
+            <div class="spaces-menu-content">
+                <a href="#hero" class="nav-item" onclick="toggleMobileSpaces()">Home</a>
+                <a href="#about" class="nav-item" onclick="toggleMobileSpaces()">About</a>
+                <a href="#spaces" class="nav-item" onclick="toggleMobileSpaces()">Spaces</a>
+                <a href="#pricing" class="nav-item" onclick="toggleMobileSpaces()">Pricing</a>
+                <a href="#gallery" class="nav-item" onclick="toggleMobileSpaces()">Gallery</a>
+                <a href="#location" class="nav-item" onclick="toggleMobileSpaces()">Location</a>
+                <a href="#contact" class="nav-item" onclick="toggleMobileSpaces()">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-header">
+                        <h1>Inspiring Sustainable Coworking in Sintra</h1>
+                        <p>
+                            More than a workspace — a community for innovators, entrepreneurs, and changemakers who believe in collaboration and sustainability. Here, connections spark ideas, and ideas build the future.
+                        </p>
+                    </div>
+                    <div class="hero-buttons">
+                        <a href="#pricing" class="btn-large">Explore Plans</a>
+                        <a href="#" class="btn-large" onclick="openBookingModal(); return false;">Book Now</a>
+                    </div>
+                </div>
+                
+                <div class="hero-image">
+                    <div class="workspace-image">
+                        <img src="/hero-compressed-new.jpg" alt="COwork Sintra coworking space" class="hero-img">
+                        <div class="feature-badge">
+                            <div class="badge-icon">☕</div>
+                            <div>
+                                <div class="badge-title">Free Coffee</div>
+                                <div class="badge-subtitle">Artisan espresso & teas</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">ACCESS</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">MEETING<br>ROOM</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">HD Video</div>
+                    <div class="stat-label">CALL TV</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">High<br>Speed</div>
+                    <div class="stat-label">WIFI</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">4 Desk</div>
+                    <div class="stat-label">OFFICE</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section section-white">
+        <div class="container">
+            <!-- Section Header -->
+            <div class="text-center section-header">
+                <h2>Why Choose COwork?</h2>
+                <p class="section-description">More than just a workspace – it's a community where sustainability, innovation, and collaboration come together.</p>
+            </div>
+            
+            <!-- Content Grid -->
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Designed for Impact</h3>
+                    <p class="about-description">Our coworking space is built around the belief that the way we work should also respect the planet. By joining, you become part of a community that values purpose, creativity, and sustainable growth.</p>
+                    
+                    <div class="features-list">
+                        <div class="feature-item">
+                            <div class="check-icon">✓</div>
+                            <span>Naturally lit, energy-conscious spaces that reduce environmental footprint</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="check-icon">✓</div>
+                            <span>Digital-first approach to minimize waste and streamline collaboration</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="check-icon">✓</div>
+                            <span>Flexible memberships that adapt to your work and lifestyle sustainably</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="check-icon">✓</div>
+                            <span>A network of professionals driving innovation in tech, business, and climate action</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-image">
+                    <img src="/building-exterior.jpg" alt="Beautiful building exterior with grand staircase and traditional architecture" class="workspace-photo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Spaces Section -->
+    <section id="spaces" class="section section-gray">
+        <div class="container">
+            <div class="text-center">
+                <h2>Our Spaces</h2>
+                <p>
+                    Choose the perfect environment for your work style and needs.
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon" style="background-color: #8B4513;">
+                        <svg fill="white" viewBox="0 0 24 24">
+                            <path d="M20 6h-3V4c0-1.1-.9-2-2-2h-6c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zM9 4h6v2H9V4z"/>
+                            <rect x="5" y="10" width="14" height="8" rx="1" fill="#8B4513"/>
+                            <rect x="6" y="11" width="12" height="6" rx="0.5" fill="white" opacity="0.3"/>
+                        </svg>
+                    </div>
+                    <h3>Meeting Room</h3>
+                    <p>Bookable room with HD videocall TV, whiteboard, and privacy for focused collaboration.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon" style="background-color: #FF8C00;">
+                        <svg fill="white" viewBox="0 0 24 24">
+                            <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            <circle cx="7" cy="7" r="1.5" fill="#FFD700"/>
+                            <circle cx="17" cy="17" r="1.5" fill="#FFD700"/>
+                            <path d="M8 8l8 8" stroke="#FFD700" stroke-width="0.5"/>
+                        </svg>
+                    </div>
+                    <h3>High Speed WiFi</h3>
+                    <p>Reliable high-speed fiber connection with plentiful power outlets throughout.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon" style="background-color: #8B4513;">
+                        <svg fill="white" viewBox="0 0 24 24">
+                            <!-- Coffee mug body -->
+                            <path d="M6 4h10c1.1 0 2 .9 2 2v10c0 1.1-.9 2-2 2H6c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <!-- Coffee mug handle -->
+                            <path d="M18 8v4c1.1 0 2-.9 2-2s-.9-2-2-2z" stroke="white" stroke-width="1.5" fill="none"/>
+                            <!-- Coffee steam -->
+                            <path d="M8 4V2M10 4V2M12 4V2" stroke="white" stroke-width="1" opacity="0.7"/>
+                            <!-- Coffee surface -->
+                            <ellipse cx="11" cy="7" rx="6" ry="1" fill="#8B4513" opacity="0.3"/>
+                        </svg>
+                    </div>
+                    <h3>Coffee Bar</h3>
+                    <p>Complimentary artisan espresso, specialty teas, and filtered water.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon" style="background-color: #228B22;">
+                        <svg fill="white" viewBox="0 0 24 24">
+                            <!-- Mountain layers -->
+                            <path d="M2 18L6 12L10 16L14 10L18 14L22 18H2Z" fill="white"/>
+                            <path d="M2 20L5 16L8 18L12 14L16 17L20 20H2Z" fill="white" opacity="0.7"/>
+                            <!-- Sun -->
+                            <circle cx="19" cy="6" r="2" fill="#FFD700"/>
+                            <!-- Terrace platform -->
+                            <rect x="8" y="18" width="8" height="1" fill="white" opacity="0.8"/>
+                        </svg>
+                    </div>
+                    <h3>Terrace with View</h3>
+                    <p>Beautiful outdoor space with stunning views of Sintra for breaks and inspiration.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon" style="background-color: #90EE90;">
+                        <svg fill="white" viewBox="0 0 24 24">
+                            <!-- Plant stem -->
+                            <path d="M12 21V8" stroke="white" stroke-width="2.5" fill="none"/>
+                            <!-- Leaves - made bigger -->
+                            <path d="M12 8C9.5 6 6.5 7 5.5 10C7 11.5 9.5 10 12 8Z" fill="white"/>
+                            <path d="M12 8C14.5 6 17.5 7 18.5 10C17 11.5 14.5 10 12 8Z" fill="white"/>
+                            <path d="M12 13C9.5 11 6.5 12 5.5 15C7 16.5 9.5 15 12 13Z" fill="white"/>
+                            <path d="M12 13C14.5 11 17.5 12 18.5 15C17 16.5 14.5 15 12 13Z" fill="white"/>
+                            <!-- Additional smaller leaves for fullness -->
+                            <path d="M12 10.5C10.5 9.5 9 10 8.5 11.5C9.5 12.5 10.5 11.5 12 10.5Z" fill="white" opacity="0.8"/>
+                            <path d="M12 10.5C13.5 9.5 15 10 15.5 11.5C14.5 12.5 13.5 11.5 12 10.5Z" fill="white" opacity="0.8"/>
+                            <!-- Pot - made slightly bigger -->
+                            <path d="M7 21H17V19C17 18.3 16.7 17.7 16 17.5H8C7.3 17.7 7 18.3 7 19V21Z" fill="white"/>
+                        </svg>
+                    </div>
+                    <h3>Biophilic Design</h3>
+                    <p>Lots of plants, natural light, and breathable materials for wellbeing.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon" style="background-color: #8A2BE2;">
+                        <svg fill="white" viewBox="0 0 24 24">
+                            <!-- Dog head -->
+                            <circle cx="12" cy="10" r="6" fill="white"/>
+                            <!-- Dog ears -->
+                            <ellipse cx="8" cy="7" rx="2" ry="3" fill="white"/>
+                            <ellipse cx="16" cy="7" rx="2" ry="3" fill="white"/>
+                            <!-- Dog eyes -->
+                            <circle cx="10" cy="9" r="1" fill="#8A2BE2"/>
+                            <circle cx="14" cy="9" r="1" fill="#8A2BE2"/>
+                            <!-- Dog nose -->
+                            <circle cx="12" cy="11" r="0.8" fill="#8A2BE2"/>
+                            <!-- Dog mouth -->
+                            <path d="M12 12C11 13 10 13 9 12M12 12C13 13 14 13 15 12" stroke="#8A2BE2" stroke-width="1" fill="none"/>
+                            <!-- Paw prints -->
+                            <g transform="translate(6,18)">
+                                <circle cx="0" cy="0" r="1" fill="white" opacity="0.7"/>
+                                <circle cx="-1" cy="-1" r="0.5" fill="white" opacity="0.7"/>
+                                <circle cx="1" cy="-1" r="0.5" fill="white" opacity="0.7"/>
+                                <circle cx="0" cy="-2" r="0.5" fill="white" opacity="0.7"/>
+                            </g>
+                            <g transform="translate(18,18)">
+                                <circle cx="0" cy="0" r="1" fill="white" opacity="0.7"/>
+                                <circle cx="-1" cy="-1" r="0.5" fill="white" opacity="0.7"/>
+                                <circle cx="1" cy="-1" r="0.5" fill="white" opacity="0.7"/>
+                                <circle cx="0" cy="-2" r="0.5" fill="white" opacity="0.7"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <h3>Dog Friendly</h3>
+                    <p>Well-behaved companions welcome in designated areas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="section">
+        <div class="container">
+            <div class="section-header" style="text-align: center;">
+                <h2>Flexible Plans</h2>
+                <p>Choose the plan that works best for your needs and schedule.</p>
+            </div>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Day Pass</h3>
+                    <div class="price">€20<span>/day</span></div>
+                    <ul class="pricing-features">
+                        <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Access to all common areas</li>
+                        <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>High-speed WiFi</li>
+                        <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Free coffee & tea</li>
+                        <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Printing allowance</li>
+                        <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>8am - 8pm access</li>
+                    </ul>
+                    <div class="payment-label">DAILY PAYMENT</div>
+                                            <a href="javascript:void(0)" class="btn-large disabled" tabindex="-1" aria-disabled="true" style="background-color: #9ca3af !important; color: white !important; cursor: not-allowed !important; pointer-events: none !important; opacity: 0.7 !important;" onclick="return false;">Book Day Pass</a>
+                </div>
+                
+                <div class="pricing-card">
+                    <h3>Office Room</h3>
+                    <div class="price">€80<span>/day</span></div>
+                    <ul class="pricing-features">
+                        <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>4 dedicated desks</li>
+                        <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Terrace access</li>
+                        <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Private space</li>
+                        <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>All amenities included</li>
+                        <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Booking currently unavailable</li>
+                    </ul>
+                    <div class="payment-label">DAILY PAYMENT</div>
+                                            <a href="javascript:void(0)" class="btn-large disabled" tabindex="-1" aria-disabled="true" style="background-color: #9ca3af !important; color: white !important; cursor: not-allowed !important; pointer-events: none !important; opacity: 0.7 !important;" onclick="return false;">Book Office Room</a>
+                </div>
+                
+                <div class="pricing-card">
+                    <h3>Meeting Room</h3>
+                    <div class="price">€100<span>/day</span></div>
+                    <ul class="pricing-features">
+                        <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>HD videocall TV</li>
+                        <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Whiteboard & presentation tools</li>
+                        <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Privacy for focused meetings</li>
+                        <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Up to 8 people</li>
+                        <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Booking upon request</li>
+                    </ul>
+                    <div class="payment-label">DAILY PAYMENT</div>
+                                            <a href="#" class="btn-large" onclick="openBookingModal(); return false;">Request Meeting Room</a>
+                </div>
+                
+                <div class="pricing-card">
+                    <h3>Event Venue</h3>
+                    <div class="price price-on-request">Price on request</div>
+                    <ul class="pricing-features">
+                        <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Beautiful terrace with views</li>
+                        <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Perfect for events & gatherings</li>
+                        <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Flexible capacity</li>
+                        <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Outdoor setting</li>
+                        <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Custom arrangements available</li>
+                    </ul>
+                    <div class="payment-label">CONTACT US FOR PRICING</div>
+                    <a href="#contact" class="btn-large">Inquire Now</a>
+                </div>
+            </div>
+                    </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="section">
+            <div class="container">
+                <div class="section-header" style="text-align: center;">
+                    <h2>A Place You Want to Be</h2>
+                    <p>See our beautiful spaces in action</p>
+                </div>
+                
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openImageModal('/gallery-1-compressed.jpg', 'Modern meeting room with glass walls')">
+                        <img src="/gallery-1-compressed.jpg" alt="Modern meeting room with glass walls" />
+                        <div class="gallery-overlay">
+                            <span>Click to enlarge</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openImageModal('/gallery-2-compressed.jpg', 'Beautiful outdoor terrace with city views')">
+                        <img src="/gallery-2-compressed.jpg" alt="Beautiful outdoor terrace with city views" />
+                        <div class="gallery-overlay">
+                            <span>Click to enlarge</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openImageModal('/gallery-3-compressed.jpg', 'Open workspace with natural light')">
+                        <img src="/gallery-3-compressed.jpg" alt="Open workspace with natural light" />
+                        <div class="gallery-overlay">
+                            <span>Click to enlarge</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openImageModal('/gallery-4-compressed.jpg', 'Comfortable lounge area with modern furniture')">
+                        <img src="/gallery-4-compressed.jpg" alt="Comfortable lounge area with modern furniture" />
+                        <div class="gallery-overlay">
+                            <span>Click to enlarge</span>
+                        </div>
+                    </div>
+                </div>
+
+                        <!-- Image Modal -->
+        <div id="imageModal" class="modal" onclick="closeImageModal()">
+            <div class="modal-content" onclick="event.stopPropagation()">
+                <span class="close" onclick="closeImageModal()">&times;</span>
+                <img id="modalImage" src="" alt="" />
+                <p id="modalCaption"></p>
+            </div>
+        </div>
+
+        <!-- Booking Confirmation Modal -->
+        <div id="bookingConfirmModal" class="modal">
+            <div class="modal-content booking-confirm-content">
+                <span class="close" onclick="closeBookingConfirmModal()">&times;</span>
+                <div class="booking-confirm-icon">✅</div>
+                <h2>Booking Confirmed!</h2>
+                <p>Thank you for your booking request. We have received your details and will contact you within 24 hours to confirm your reservation.</p>
+                <p><strong>What happens next?</strong></p>
+                <ul>
+                    <li>You'll receive a confirmation email shortly</li>
+                    <li>Our team will review your request</li>
+                    <li>We'll contact you to finalize your booking</li>
+                </ul>
+                <button onclick="closeBookingConfirmModal()" class="confirm-close-btn">Close</button>
+            </div>
+        </div>
+
+
+            </div>
+        </section>
+
+                <!-- Location Section -->
+        <section id="location" class="section section-gray">
+            <div class="container">
+                <div class="text-center" style="margin-bottom: 40px;">
+                    <h2>Where We Are</h2>
+                    <p style="color: #6b7280;">
+                        Conveniently located in the heart of Portela de Sintra
+                    </p>
+                </div>
+
+                <div class="location-grid">
+                    <div class="location-content">
+                        <h3 style="font-size: 24px; font-weight: 600; margin-bottom: 24px; color: #3D405B;">Portela de Sintra</h3>
+                        <p style="color: #6b7280; margin-bottom: 32px; line-height: 1.6;">
+                            Our coworking space is perfectly situated in Portela de Sintra, offering easy access to transportation, local amenities, and the beautiful Sintra region.
+                        </p>
+
+                        <div class="location-item">
+                            <div class="location-icon" style="background-color: #FF6B6B;">
+                                <svg fill="white" viewBox="0 0 24 24" width="16" height="16">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Address</h4>
+                                <p>Av. Heliodoro Salgado 48, 2710-573 Sintra, Portugal</p>
+                            </div>
+                        </div>
+
+                        <div class="location-item">
+                            <div class="location-icon" style="background-color: #4ECDC4;">
+                                <svg fill="white" viewBox="0 0 24 24" width="16" height="16">
+                                    <path d="M12 2c-4 0-8 .5-8 4v9.5C4 17.43 5.57 19 7.5 19L6 20v1h2l2-2h4l2 2h2v-1l-1.5-1c1.93 0 3.5-1.57 3.5-3.5V6c0-3.5-4-4-8-4zM7.5 17c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm3.5-7H6V6h5v4zm5.5 7c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-7h-5V6h5v4z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Train Station</h4>
+                                <p>Portela de Sintra Station - 5 min walk</p>
+                            </div>
+                        </div>
+
+                        <div class="location-item">
+                            <div class="location-icon" style="background-color: #45B7D1;">
+                                <svg fill="white" viewBox="0 0 24 24" width="16" height="16">
+                                    <path d="M4 16c0 .88.39 1.67 1 2.22V20c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h8v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6H6V6h12v5z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Bus Lines</h4>
+                                <p>Multiple bus routes connecting to Lisbon</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="location-map">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3112.996!2d-9.3905!3d38.7983!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd1ec5a0b9c5c1ab%3A0x1234567890abcdef!2sAv.%20Heliodoro%20Salgado%2048%2C%202710-573%20Sintra%2C%20Portugal!5e0!3m2!1sen!2spt!4v1703875200000!5m2!1sen!2spt"
+                            width="100%" 
+                            height="400" 
+                            style="border: 0; border-radius: 12px;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+            </div>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section section-white">
+            <div class="container">
+                <div class="text-center" style="margin-bottom: 48px;">
+                    <h2 style="color: #3D405B; font-size: 36px; font-weight: 600; margin-bottom: 16px;">Book Your Space</h2>
+                    <p style="color: #6b7280; font-size: 16px; max-width: 600px; margin: 0 auto;">
+                        Ready to join our coworking community? Book your preferred space and start working in our inspiring environment.
+                    </p>
+                </div>
+
+                <!-- Booking Form Modal -->
+                <div class="booking-modal-container" id="bookingModal" style="display: none;">
+                    <div class="booking-modal">
+                        <div class="modal-header">
+                            <h2>Book Your Space</h2>
+                            <button class="close-btn" onclick="closeBookingModal()">×</button>
+                        </div>
+                        
+                        <form id="bookingForm" class="modal-form">
+                            <div class="form-group">
+                                <label for="fullName">Full Name *</label>
+                                <input type="text" id="fullName" name="fullName" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Phone</label>
+                                <input type="tel" id="phone" name="phone">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="selectPlan">Select Plan *</label>
+                                <select id="selectPlan" name="selectPlan" required>
+                                    <option value="">Choose a plan...</option>
+                                    <option value="day-pass">Day Pass (€20/day)</option>
+                                    <option value="office-room" disabled>Office Room (Booking unavailable)</option>
+                                    <option value="meeting-room">Meeting Room (Upon request)</option>
+                                    <option value="event-venue">Event Venue (Price on request)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="startDate">Start Date *</label>
+                                <input type="date" id="startDate" name="startDate" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="duration">Duration</label>
+                                <select id="duration" name="duration">
+                                    <option value="1-day">1 Day</option>
+                                    <option value="1-week">1 Week</option>
+                                    <option value="1-month">1 Month</option>
+                                    <option value="3-months">3 Months</option>
+                                    <option value="6-months">6 Months</option>
+                                    <option value="1-year">1 Year</option>
+                                </select>
+                            </div>
+                            
+                            <div class="booking-summary">
+                                <h3>Booking Summary</h3>
+                                <p>Select a plan to see pricing details</p>
+                            </div>
+                            
+                            <div class="modal-buttons">
+                                <button type="button" class="cancel-btn" onclick="closeBookingModal()">Cancel</button>
+                                <button type="submit" class="confirm-btn">Confirm Booking</button>
+                            </div>
+                        </form>
+                    </div>
+                                 </div>
+
+                 <!-- Company Imprint Modal -->
+                 <div class="imprint-modal-container" id="imprintModal" style="display: none;">
+                     <div class="imprint-modal">
+                         <div class="imprint-header">
+                             <h2>Company Imprint</h2>
+                             <button class="close-btn" onclick="closeImprintModal()">×</button>
+                         </div>
+                         
+                         <div class="imprint-content">
+                             <h3>Information in accordance with 5 TMG</h3>
+                             <p><strong>COzwei GmbH</strong><br>
+                             Gutenbergstraße 16a<br>
+                             70176 Stuttgart</p>
+
+                             <h3>Represented by</h3>
+                             <p>Christian Philippen<br>
+                             Erik Jakob</p>
+
+                             <h3>Contact</h3>
+                             <p>Phone: +49 711 12171034<br>
+                             Email: mail@cozwei.de</p>
+
+                             <h3>Commercial Register Entry</h3>
+                             <p>Entry in the Commercial Register<br>
+                             Register Court: Stuttgart<br>
+                             Registration Number: HRB 780456</p>
+
+                             <h3>VAT ID</h3>
+                             <p>VAT Identification Number in accordance with 27 a of the German Value Added Tax Act:<br>
+                             DE345678901</p>
+
+                             <h3>Consumer Dispute Resolution / Universal Arbitration Board</h3>
+                             <p>We are neither willing nor obliged to participate in dispute resolution proceedings before a consumer arbitration board.</p>
+
+                             <h3>Liability for Content</h3>
+                             <p>As a service provider, we are responsible for our own content on these pages under the general laws in accordance with 7 (1) TMG. However, according to 8 to 10 TMG, we are not obliged as a service provider to monitor transmitted or stored third-party information or to investigate circumstances indicating illegal activity.</p>
+                             <p>Obligations to remove or block the use of information under general laws remain unaffected. Liability in this regard is, however, only possible from the time of knowledge of a specific legal violation. Upon becoming aware of such legal violations, we will remove this content immediately.</p>
+
+                             <h3>Liability for Links</h3>
+                             <p>Our offer contains links to external websites of third parties, over whose content we have no control. Therefore, we cannot assume any liability for these external contents. The respective provider or operator of the pages is always responsible for the contents of the linked pages. The linked pages were checked for possible legal violations at the time of linking. Unlawful content was not identifiable at the time of linking.</p>
+                             <p>However, permanent monitoring of the content of the linked pages is not reasonable without concrete evidence of a legal violation. Upon becoming aware of legal violations, we will remove such links immediately.</p>
+
+                             <h3>Copyright</h3>
+                             <p>The content and works created by the site operators on these pages are subject to German copyright law. Reproduction, editing, distribution, and any kind of use outside the limits of copyright law require the written consent of the respective author or creator. Downloads and copies of this site are permitted for private, non-commercial use only.</p>
+                             <p>Insofar as the content on this site was not created by the operator, the copyrights of third parties are respected. In particular, third-party content is marked as such. Should you nevertheless become aware of a copyright infringement, please notify us accordingly. Upon becoming aware of legal violations, we will remove such content immediately.</p>
+                         </div>
+                     </div>
+                 </div>
+
+                 <!-- Privacy Policy Modal -->
+                 <div class="privacy-modal-container" id="privacyModal" style="display: none;">
+                     <div class="privacy-modal">
+                         <div class="privacy-header">
+                             <h2>Privacy Policy</h2>
+                             <button class="close-btn" onclick="closePrivacyPolicy()">×</button>
+                         </div>
+                         
+                         <div class="privacy-content">
+                             <h3>1. Controller for Data Processing</h3>
+                             <p>The controller in accordance with Art. 4 (7) GDPR is:</p>
+                             <p><strong>COzwei GmbH</strong><br>
+                             Gutenbergstraße 16a<br>
+                             70176 Stuttgart<br>
+                             Germany<br>
+                             Email: datenschutz@cozwei.de<br>
+                             Phone: +49 711 12171034</p>
+
+                             <h3>2. Data Protection Officer</h3>
+                             <p>You can reach the Data Protection Officer of COzwei GmbH at datenschutz@cozwei.de or by mail at the above address, adding the reference "Data Protection Officer."</p>
+
+                             <h3>3. Access to Our Website</h3>
+                             <p>When you visit our website, we process personal data to ensure the smooth, functional, and secure operation of our website. The following data may be processed (so-called log files):</p>
+                             <ul>
+                                 <li>Operating system and current IP address (last octet shortened) of the device you use to visit our website</li>
+                                 <li>Browser (type, version, and language setting)</li>
+                                 <li>Amount of data retrieved</li>
+                                 <li>Date and time of access</li>
+                                 <li>URL of the previously visited website (referrer)</li>
+                                 <li>URL of the (sub)page you access on our website</li>
+                                 <li>Internet service provider of the accessing system</li>
+                             </ul>
+                             <p>Collecting log files is technically necessary to display our website and ensure its stability and security. This is also our legitimate interest in processing the data. The legal basis is Art. 6 (1) sentence 1 lit. f GDPR. The hosting of this website is carried out by IONOS SE, Elgendorfer Str. 57, 56410 Montabaur, with whom we have concluded a data processing agreement. Your data is processed in a German data center and anonymized immediately after collection.</p>
+
+                             <h3>4. Contact Forms</h3>
+                             <p>If you contact us via our form, we require the data marked as mandatory fields. You can also contact us through our website regarding potential funding for your renovation project through the Kreditanstalt für Wiederaufbau (KfW) and the Federal Office for Economic Affairs and Export Control (BAFA), as well as for other quote requests. In such cases, we may process your name, email address, home address, phone number, and information about the buildings to be renovated. Mandatory information without which contact is not possible is marked with an asterisk.</p>
+                             <p>The processing of the data is based on Art. 6 (1) sentence 1 lit. b GDPR as part of initiating or performing pre-contractual measures or on our legitimate interest in processing and responding to your inquiry in accordance with Art. 6 (1) sentence 1 lit. f GDPR. Any additional information is voluntary and based on your consent in accordance with Art. 6 (1) sentence 1 lit. a GDPR. Your personal data will be deleted—subject to statutory retention obligations—once the storage purpose ceases to apply, your request has been fully processed, and no further communication with you is necessary or desired.</p>
+                             <p>To provide the contact form, we work with Microsoft Corporation, One Microsoft Way, Redmond, Washington 98052, USA. Data processing generally takes place within the EU. As data transfer to Microsoft in the USA (a third country) cannot be entirely ruled out, we have concluded a data processing agreement with Microsoft applying the EU Standard Contractual Clauses, available on the European Commission's website.</p>
+
+                             <h3>5. Google Tag Manager</h3>
+                             <p>We use the Google Tag Manager service from Google Ireland Ltd., Gordon House, Barrow Street, Dublin 4, Ireland. The Google Tag Manager enables us to integrate scripts and plug-ins on our website more quickly and conveniently. We have concluded a data processing agreement with Google. The Google Tag Manager is an auxiliary service that processes personal data only for technically necessary purposes. It loads other components that may, in turn, collect data. The Google Tag Manager itself does not access this data. The legal basis is your voluntary consent under Art. 6 (1) lit. a GDPR. You can withdraw your consent at any time with future effect via our consent management. Processing generally takes place in the EU; however, as a data transfer to the USA cannot be entirely excluded, we have concluded a data processing agreement with Google applying the EU Standard Contractual Clauses.</p>
+
+                             <h3>6. Cookies</h3>
+                             <p>When using our website, cookies are stored on your device. Cookies are small text files assigned to your browser and stored on your hard drive, allowing certain information to be transmitted to the party that sets the cookie. Cookies cannot run programs or transmit viruses to your computer. They serve to make the internet offering more user-friendly and effective overall.</p>
+                             <p>We use technically necessary cookies required for the provision of the website. The legal basis for this is Art. 6 (1) sentence 1 lit. f GDPR, with our legitimate interest being the technically flawless and user-friendly presentation of the website. For cookies not technically required, processing is based on your consent in accordance with Art. 6 (1) sentence 1 lit. a GDPR. Consents are obtained via our cookie banner. You may withdraw your consent at any time without providing reasons, with effect for the future. More information about the cookies used can be found in our cookie banner.</p>
+
+                             <h3>6.1 Google Analytics</h3>
+                             <p>We use Google Analytics, a web analytics service from Google Ireland Limited, to analyze website usage. The cookie used allows analysis of website use. The generated information may also be transmitted to and stored by Google LLC servers in the USA. We have enabled IP anonymization to ensure your IP address is shortened before processing. The legal basis is your consent under 25 (1) TTDSG, Art. 6 (1) lit. a GDPR. Data is stored for 14 months and then automatically deleted.</p>
+
+                             <h3>6.2 Google Adsense</h3>
+                             <p>We use Google Adsense to track whether you access our website through an ad we placed in the Google network. Personal data such as interaction data with ads and your IP address may be processed. Legal basis is your consent under 25 (1) TTDSG, Art. 6 (1) lit. a GDPR. Data is deleted after 90 days.</p>
+
+                             <h3>6.3 Google Optimize</h3>
+                             <p>We use Google Optimize to test and improve our website. Data may be processed in the USA. IP anonymization is enabled. Legal basis is your consent under 25 (1) TTDSG, Art. 6 (1) lit. a GDPR.</p>
+
+                             <h3>7. Your Rights</h3>
+                             <p>You have the right to request confirmation of whether we process personal data concerning you. If so, you have the right to access this data and the information listed in Art. 15 GDPR. You also have the rights to rectification (Art. 16 GDPR), restriction of processing (Art. 18 GDPR), deletion (Art. 17 GDPR), data portability (Art. 20 GDPR), and to object to processing (Art. 21 GDPR). If processing is based on your consent, you may withdraw consent at any time (Art. 7 (3) GDPR). You also have the right to lodge a complaint with a supervisory authority if you believe processing violates data protection law (Art. 77 GDPR).</p>
+
+                             <h3>8. Changes to This Privacy Policy</h3>
+                             <p>We reserve the right to change this privacy policy at any time, in compliance with applicable data protection regulations. The current version is dated June 2022.</p>
+                         </div>
+                     </div>
+                 </div>
+
+                 <!-- Contact and Booking Form Grid -->
+                <div class="contact-booking-grid">
+                    <!-- Left Column - Contact Information -->
+                    <div class="contact-info-panel">
+                        <h3 style="font-size: 24px; font-weight: 600; margin-bottom: 24px; color: #3D405B;">Contact Information</h3>
+                        <div class="contact-info-item">
+                            <div class="contact-icon" style="background-color: #FF6B6B;">
+                                <svg fill="white" viewBox="0 0 24 24" width="16" height="16">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Location</h4>
+                                <p>Av. Heliodoro Salgado 48, 2710-573 Sintra, Portugal</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-icon" style="background-color: #4ECDC4;">
+                                <svg fill="white" viewBox="0 0 24 24" width="16" height="16">
+                                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Email</h4>
+                                <p>cowork@cozwei.de</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-icon" style="background-color: #45B7D1;">
+                                <svg fill="white" viewBox="0 0 24 24" width="16" height="16">
+                                    <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Phone</h4>
+                                <p>+351 963 126 041</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Column - Contact Form -->
+                    <div class="booking-form-panel">
+                        <h3 style="font-size: 24px; font-weight: 600; margin-bottom: 24px; color: #3D405B;">Send us a Message</h3>
+                        <form id="contactForm" class="contact-form">
+                            <div class="form-group">
+                                <label for="contactFormName">Name *</label>
+                                <input type="text" id="contactFormName" name="name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contactFormEmail">Email *</label>
+                                <input type="email" id="contactFormEmail" name="email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contactFormPhone">Phone</label>
+                                <input type="tel" id="contactFormPhone" name="phone">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contactFormCompany">Company</label>
+                                <input type="text" id="contactFormCompany" name="company">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contactFormPlan">Plan Interest</label>
+                                <select id="contactFormPlan" name="plan">
+                                    <option value="">Select a plan...</option>
+                                    <option value="day-pass">Day Pass</option>
+                                    <option value="office-room">Office Room (Unavailable)</option>
+                                    <option value="meeting-room">Meeting Room (Upon request)</option>
+                                    <option value="event-venue">Event Venue</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contactFormMessage">Message *</label>
+                                <textarea id="contactFormMessage" name="message" rows="4" required placeholder="Tell us about your needs..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="contact-submit-btn">Send Message</button>
+                        </form>
+                    </div>
+                    
+
+                </div>
+            </div>
+        </section>
+
+    <!-- Cookies Banner -->
+    <div id="cookiesBanner" class="cookies-banner" style="display: none;">
+        <div class="cookies-content">
+            <div class="cookies-text">
+                <h4>🍪 We use cookies</h4>
+                <p>We use cookies to enhance your browsing experience, analyze site traffic, and personalize content. By continuing to use this site, you consent to our use of cookies.</p>
+            </div>
+            <div class="cookies-buttons">
+                <button onclick="acceptCookies()" class="accept-cookies-btn">Accept All</button>
+                <button onclick="declineCookies()" class="decline-cookies-btn">Decline</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-logo">
+                    <img src="/logo-white.png" alt="COwork Sintra Logo" class="logo" style="margin-bottom: 16px;">
+                </div>
+
+                                 <div class="footer-nav">
+                     <nav>
+                         <a href="#hero">Home</a>
+                         <a href="#about">About</a>
+                         <a href="#spaces">Spaces</a>
+                         <a href="#pricing">Pricing</a>
+                         <a href="#gallery">Gallery</a>
+                         <a href="#location">Location</a>
+                         <a href="#contact">Contact</a>
+                         <a href="#" onclick="showCompanyImprint(); return false;">Company</a>
+                         <a href="#" onclick="showPrivacyPolicy(); return false;">Privacy Policy</a>
+                     </nav>
+                 </div>
+
+                <div class="footer-social">
+                    <div class="social-icons">
+                        <a href="https://www.linkedin.com/company/cozwei/" target="_blank" rel="noopener noreferrer" class="social-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" fill="#81B29A"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.instagram.com/coworksintra/" target="_blank" rel="noopener noreferrer" class="social-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" fill="#81B29A"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2025 COwork. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <script>
+        // Contact form handling with API integration
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    const formData = new FormData(this);
+                    const data = {
+                        name: formData.get('name'),
+                        email: formData.get('email'),
+                        phone: formData.get('phone'),
+                        company: formData.get('company'),
+                        plan: formData.get('plan'),
+                        message: formData.get('message')
+                    };
+
+                    // Show loading state
+                    const submitButton = this.querySelector('button[type="submit"]');
+                    const originalText = submitButton.textContent;
+                    submitButton.textContent = 'Sending...';
+                    submitButton.disabled = true;
+
+                    try {
+                        const response = await fetch('/api/contact', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify(data)
+                        });
+
+                        if (response.ok) {
+                            alert('Thank you for your message! We will get back to you within 24 hours.');
+                            this.reset();
+                        } else {
+                            throw new Error('Failed to submit form');
+                        }
+                    } catch (error) {
+                        console.error('Error submitting form:', error);
+                        alert('There was an error submitting your form. Please try again or contact us directly.');
+                    } finally {
+                        // Reset button state
+                        submitButton.textContent = originalText;
+                        submitButton.disabled = false;
+                    }
+                });
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Booking Modal
+        function openBookingModal() {
+            document.getElementById('bookingModal').style.display = 'flex';
+        }
+
+        function closeBookingModal() {
+            document.getElementById('bookingModal').style.display = 'none';
+        }
+
+
+
+        // Form submission handler - Fixed and working
+        document.addEventListener('DOMContentLoaded', function() {
+            const bookingForm = document.getElementById('bookingForm');
+            if (bookingForm) {
+                bookingForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    const formData = new FormData(this);
+                    const data = {
+                        fullName: formData.get('fullName'),
+                        email: formData.get('email'),
+                        phone: formData.get('phone') || '+351 123 456 789',
+                        selectPlan: formData.get('selectPlan'),
+                        startDate: formData.get('startDate'),
+                        duration: formData.get('duration') || '1 month',
+                        specialRequirements: formData.get('specialRequirements') || ''
+                    };
+
+                    if (!data.fullName || !data.email || !data.selectPlan || !data.startDate) {
+                        alert('Please fill in all required fields: Name, Email, Plan, and Start Date');
+                        return;
+                    }
+
+                    const submitButton = this.querySelector('button[type="submit"]');
+                    const originalText = submitButton.textContent;
+                    submitButton.textContent = 'Sending...';
+                    submitButton.disabled = true;
+
+                    try {
+                        const response = await fetch('/api/booking', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify(data)
+                        });
+
+                        if (response.ok) {
+                            this.reset();
+                            closeBookingModal();
+                            // Force the confirmation modal to show
+                            const confirmModal = document.getElementById('bookingConfirmModal');
+                            if (confirmModal) {
+                                confirmModal.style.display = 'flex';
+                                confirmModal.style.zIndex = '9999';
+                                document.body.style.overflow = 'hidden';
+                            } else {
+                                alert('Booking successful! We will contact you within 24 hours.');
+                            }
+                        } else {
+                            const responseData = await response.json();
+                            throw new Error(responseData.error || 'Failed to submit booking');
+                        }
+                    } catch (error) {
+                        console.error('Error:', error);
+                        alert('There was an error submitting your booking. Please try again or contact us directly.');
+                    } finally {
+                        submitButton.textContent = originalText;
+                        submitButton.disabled = false;
+                    }
+                });
+            }
+        });
+
+        // Plan selection handler to update booking summary
+        document.getElementById('selectPlan').addEventListener('change', function() {
+            const summaryText = document.querySelector('.booking-summary p');
+            const selectedOption = this.options[this.selectedIndex];
+            
+            if (selectedOption.value) {
+                summaryText.textContent = `Selected: ${selectedOption.text}`;
+            } else {
+                summaryText.textContent = 'Select a plan to see pricing details';
+            }
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('bookingModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeBookingModal();
+            }
+        });
+
+
+
+         // Company Imprint Modal
+         function showCompanyImprint() {
+             const modal = document.getElementById('imprintModal');
+             if (modal) {
+                 modal.style.display = 'flex';
+                 modal.style.zIndex = '10000';
+                 document.body.style.overflow = 'hidden';
+                 console.log('Company modal opened');
+             } else {
+                 console.error('Company modal not found');
+             }
+         }
+
+         function closeImprintModal() {
+             const modal = document.getElementById('imprintModal');
+             if (modal) {
+                 modal.style.display = 'none';
+                 document.body.style.overflow = 'auto';
+                 console.log('Company modal closed');
+             }
+         }
+
+         function showPrivacyPolicy() {
+             const modal = document.getElementById('privacyModal');
+             if (modal) {
+                 modal.style.display = 'flex';
+                 modal.style.zIndex = '10000';
+                 document.body.style.overflow = 'hidden';
+                 console.log('Privacy modal opened');
+             } else {
+                 console.error('Privacy modal not found');
+             }
+         }
+
+         function closePrivacyPolicy() {
+             const modal = document.getElementById('privacyModal');
+             if (modal) {
+                 modal.style.display = 'none';
+                 document.body.style.overflow = 'auto';
+                 console.log('Privacy modal closed');
+             }
+         }
+
+         // Close imprint modal when clicking outside
+         document.getElementById('imprintModal').addEventListener('click', function(e) {
+             if (e.target === this) {
+                 closeImprintModal();
+             }
+         });
+
+        // Close privacy modal when clicking outside
+        document.getElementById('privacyModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePrivacyPolicy();
+            }
+        });
+
+                 // Cookies Banner Functions
+        function showCookiesBanner() {
+            const banner = document.getElementById('cookiesBanner');
+            if (banner && !localStorage.getItem('cookiesAccepted')) {
+                banner.style.display = 'block';
+            }
+        }
+        
+        function acceptCookies() {
+            localStorage.setItem('cookiesAccepted', 'true');
+            hideCookiesBanner();
+        }
+        
+        function declineCookies() {
+            localStorage.setItem('cookiesAccepted', 'false');
+            hideCookiesBanner();
+        }
+        
+        function hideCookiesBanner() {
+            const banner = document.getElementById('cookiesBanner');
+            if (banner) {
+                banner.classList.add('hidden');
+                setTimeout(() => {
+                    banner.style.display = 'none';
+                    banner.classList.remove('hidden');
+                }, 500);
+            }
+        }
+        
+        // Mobile Navigation Menu Functions
+        function toggleMobileSpaces() {
+            const menu = document.getElementById('mobileSpacesMenu');
+            if (menu) {
+                if (menu.classList.contains('active')) {
+                    menu.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                } else {
+                    menu.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }
+            }
+        }
+        
+        // Close mobile navigation menu when clicking outside
+        document.addEventListener('click', function(e) {
+            const menu = document.getElementById('mobileSpacesMenu');
+            const tab = document.querySelector('.mobile-spaces-tab');
+            
+            if (menu && !menu.contains(e.target) && !tab.contains(e.target)) {
+                menu.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+
+        
+                 
+         
+         // Show cookies banner on page load
+         document.addEventListener('DOMContentLoaded', function() {
+             setTimeout(showCookiesBanner, 1000);
+         });
+        
+        // Image Modal Functions
+        function openImageModal(imageSrc, caption) {
+             const modal = document.getElementById('imageModal');
+             const modalImage = document.getElementById('modalImage');
+             const modalCaption = document.getElementById('modalCaption');
+             
+             modalImage.src = imageSrc;
+             modalCaption.textContent = caption;
+             modal.style.display = 'flex';
+             
+             // Prevent body scroll when modal is open
+             document.body.style.overflow = 'hidden';
+         }
+
+         function closeImageModal() {
+             const modal = document.getElementById('imageModal');
+             modal.style.display = 'none';
+             
+             // Restore body scroll
+             document.body.style.overflow = 'auto';
+         }
+
+         // Close image modal when clicking outside
+         document.getElementById('imageModal').addEventListener('click', function(e) {
+             if (e.target === this) {
+                 closeImageModal();
+             }
+         });
+
+         // Close modal with Escape key
+         document.addEventListener('keydown', function(e) {
+             if (e.key === 'Escape') {
+                 closeImageModal();
+                 closeBookingConfirmModal();
+             }
+         });
+
+         // Booking Confirmation Modal Functions
+         function openBookingConfirmModal() {
+             console.log('Opening booking confirmation modal...');
+             const modal = document.getElementById('bookingConfirmModal');
+             if (modal) {
+                 modal.style.display = 'flex';
+                 document.body.style.overflow = 'hidden';
+                 console.log('Modal opened successfully');
+                 // Add a small delay to ensure it's visible
+                 setTimeout(() => {
+                     modal.style.opacity = '1';
+                 }, 10);
+             } else {
+                 console.error('Modal element not found!');
+                 alert('Confirmation modal not found!');
+             }
+         }
+
+         function closeBookingConfirmModal() {
+             const modal = document.getElementById('bookingConfirmModal');
+             modal.style.display = 'none';
+             document.body.style.overflow = 'auto';
+         }
+
+         // Close booking confirmation modal when clicking outside
+         document.getElementById('bookingConfirmModal').addEventListener('click', function(e) {
+             if (e.target === this) {
+                 closeBookingConfirmModal();
+             }
+         });
+
+
+     </script>
+</body>
+</html>
+
+
+

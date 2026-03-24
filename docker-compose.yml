@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  cowork-sintra:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - SMTP_HOST=${SMTP_HOST}
+      - SMTP_PORT=${SMTP_PORT}
+      - SMTP_USER=${SMTP_USER}
+      - SMTP_PASS=${SMTP_PASS}
+      - CONTACT_EMAIL=${CONTACT_EMAIL}
+    volumes:
+      - ./.env.local:/app/.env.local:ro
+
+
+
+
+
+
